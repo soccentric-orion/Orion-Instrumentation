@@ -7,7 +7,7 @@ HOMEPAGE = "https://orion.example"
 LICENSE = "MIT"
 LIC_FILES_CHKSUM = "file://LICENSE;md5=faed9bcc3b178f3d68ef2a8a4f3ad0bc"
 
-SRC_URI = "git://github.com/soccentric-orion/Orion-Instrumentation.git;protocol=https;branch=develop"
+SRC_URI = "git://github.com/soccentric-orion/Orion-Instrumentation.git;protocol=https;branch=master"
 # Pinned, not AUTOREV. Two builds of the same release tag must produce the same
 # software, which is disqualifying to get wrong for an image with an OTA story:
 # a SWUpdate artifact built from a floating branch is not reproducible, so a
@@ -18,7 +18,7 @@ SRC_URI = "git://github.com/soccentric-orion/Orion-Instrumentation.git;protocol=
 # -- a release build must never silently float.
 # Held in its own variable: referencing SRCREV from inside SRCREV's own
 # expansion is self-referential and bitbake would recurse on it.
-INSTR_SRCREV ?= "b1bcad5285db090a37535f83aebb4deab18b7773"
+INSTR_SRCREV ?= "bf3d92421de358bfb6e3ffd89fe4c56d6524aede"
 SRCREV = "${@d.getVar('AUTOREV') if d.getVar('ORION_DEV_BUILD') == '1' else d.getVar('INSTR_SRCREV')}"
 # One version for the whole suite (REQ §2). This used to read PV from
 # S/VERSION via a python expression: PV -> S -> WORKDIR -> PV (WORKDIR's own
