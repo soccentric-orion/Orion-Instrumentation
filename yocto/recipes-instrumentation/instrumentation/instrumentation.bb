@@ -18,7 +18,7 @@ SRC_URI = "git://github.com/soccentric-orion/Orion-Instrumentation.git;protocol=
 # -- a release build must never silently float.
 # Held in its own variable: referencing SRCREV from inside SRCREV's own
 # expansion is self-referential and bitbake would recurse on it.
-INSTR_SRCREV ?= "bf3d92421de358bfb6e3ffd89fe4c56d6524aede"
+INSTR_SRCREV ?= "0f0d22f739a5de739c6bba6f364270279b76bcd5"
 SRCREV = "${@d.getVar('AUTOREV') if d.getVar('ORION_DEV_BUILD') == '1' else d.getVar('INSTR_SRCREV')}"
 # One version for the whole suite (REQ §2). This used to read PV from
 # S/VERSION via a python expression: PV -> S -> WORKDIR -> PV (WORKDIR's own
